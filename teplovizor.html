@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тепловізори: як побачити невидиме?</title>
+<style>
+:root{--ink:#14202b;--mut:#51606d;--bg:#f4f6f8;--line:#d8dfe5;--navy:#1b0f1f;--hot:#e0572e;--amber:#f0a030;--teal:#1f6f8b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{background:linear-gradient(120deg,#12091a 0,#4a1736 45%,#b8441f 85%,#f0a030 100%);color:#fff;padding:54px 20px 42px}
+.w{max-width:1040px;margin:0 auto}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:2px 14px;font-size:14px;margin-bottom:14px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 14px}
+header p{max-width:720px;margin:0;font-size:18px;color:#ffe9d2}
+section{padding:42px 20px 6px}
+h2{font-family:Georgia,serif;font-size:27px;margin:0 0 6px;color:#7a2a18}
+.sub{color:var(--mut);margin:0 0 20px;max-width:780px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 8px;color:#2c3a46}
+.f{font-family:Consolas,monospace;background:#f3ece6;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.dark{background:#140b1a;border-radius:14px;padding:14px;box-shadow:0 12px 40px rgba(30,5,25,.3)}
+.dark svg{width:100%;height:auto;display:block}
+.dark text{font-family:"Segoe UI",Arial,sans-serif}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sim figure{margin:0}
+.sim canvas{width:100%;aspect-ratio:3/2;display:block;border-radius:8px;background:#000;touch-action:none}
+figcaption{color:#e6d5df;font-size:14px;margin-top:6px}
+.bar{height:12px;border-radius:6px;margin-top:8px}
+.bl{display:flex;justify-content:space-between;color:#e6d5df;font-size:13px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 22px;margin-top:16px;color:#f1e4ec;font-size:15px}
+.ctl label{display:block}
+.ctl input[type=range]{width:100%;accent-color:var(--amber)}
+.ctl select{font:inherit;padding:4px 8px;border-radius:6px}
+.rd{margin-top:10px;color:#ffd9a8;font-weight:600;min-height:26px}
+table{border-collapse:collapse;width:100%;max-width:520px;background:#fff}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:center;font-size:15px}
+th{background:#f3ece6}
+td input{width:80px;font:inherit;text-align:center;border:1px solid var(--line);border-radius:5px;padding:2px}
+ol,ul{padding-left:22px;margin:0}
+li{margin-bottom:6px}
+.up{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.slot{border:2px dashed #c9b3a8;border-radius:12px;padding:12px;background:#fff;min-height:210px}
+.slot b{display:block;margin-bottom:6px}
+.slot img,.slot video{width:100%;border-radius:8px;margin-top:8px}
+.slot input{font-size:14px;max-width:100%}
+.concl li{margin-bottom:8px}
+footer{padding:34px 20px 50px;color:var(--mut);font-size:14px;text-align:center}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:700px){.sim{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<span class="tag">Формат 2. Мініпроєкт із демонстрацією</span>
+<h1>Тепловізори: як побачити невидиме?</h1>
+<p>Наші очі не бачать тепла. Але будь-яке тіло світиться в інфрачервоному діапазоні, і спеціальна камера може це «побачити». Розберемося, як вона працює.</p>
+</div></header>
+
+<section><div class="w">
+<h2>1. Фізичний принцип</h2>
+<p class="sub">Чому тепловізор бачить у повній темряві і що саме він вимірює.</p>
+<div class="cols">
+<div class="card"><h3>Усе тепле випромінює</h3><p>Кожне тіло, температура якого вища за абсолютний нуль, випромінює електромагнітні хвилі. Чим тіло гарячіше, тим більше енергії воно випромінює:</p><p><span class="f">P ~ T⁴</span> (закон Стефана–Больцмана, T у кельвінах).</p></div>
+<div class="card"><h3>Невидимі для ока хвилі</h3><p>Око бачить хвилі завдовжки приблизно 0,4–0,75 мкм. Тіла з температурою кімнатної й температурою людського тіла випромінюють переважно інфрачервоні хвилі 8–14 мкм. За законом Віна <span class="f">λ = 2898 / T</span>: для людини (310 К) це близько 9,3 мкм.</p></div>
+<div class="card"><h3>Камера вимірює випромінювання</h3><p>Тепловізор не «бачить температуру» напряму: він реєструє інфрачервоне випромінювання і перераховує його у градуси. Тому блискучі поверхні (метал, фольга) він показує «холоднішими», ніж вони є, адже вони погано випромінюють і відбивають навколишнє тепло.</p></div>
+<div class="card"><h3>Скло — не прозоре для тепла</h3><p>Звичайне скло пропускає видиме світло, але блокує інфрачервоні хвилі довжиною 8–14 мкм. Тому крізь вікно чи окуляри тепловізор не покаже, що за ними. Це можна перевірити в симуляції нижче.</p></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>2. Модель-схема тепловізора</h2>
+<p class="sub">Шлях сигналу від об’єкта до зображення на екрані.</p>
+<div class="dark">
+<svg viewBox="0 0 1000 310" role="img" aria-label="Схема: об’єкт, інфрачервоні промені, германієва лінза, матриця мікроболометрів, процесор, екран">
+<defs>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".6" stop-color="#e0572e" stop-opacity=".35"/><stop offset="1" stop-color="#e0572e" stop-opacity="0"/></radialGradient>
+<linearGradient id="len" x1="0" x2="1"><stop offset="0" stop-color="#4b5964"/><stop offset=".4" stop-color="#d4dce2"/><stop offset="1" stop-color="#6d7b86"/></linearGradient>
+<linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3b2f"/><stop offset="1" stop-color="#101a13"/></linearGradient>
+<radialGradient id="scr" cx=".35" cy=".4" r=".8"><stop offset="0" stop-color="#fff6c8"/><stop offset=".25" stop-color="#ffb62e"/><stop offset=".55" stop-color="#d4381f"/><stop offset=".8" stop-color="#6b1a6e"/><stop offset="1" stop-color="#1b0b33"/></radialGradient>
+<filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".5"/></filter>
+</defs>
+<!-- object -->
+<circle cx="100" cy="150" r="95" fill="url(#glow)"/>
+<g filter="url(#s)"><circle cx="100" cy="112" r="30" fill="#e3a77c"/><path d="M42 230q0-62 58-62t58 62z" fill="#c98a62"/></g>
+<text x="100" y="272" text-anchor="middle" fill="#e6d5df" font-size="15" font-weight="600">Тепле тіло</text>
+<!-- rays -->
+<g stroke="#ff9a3c" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 9"><path d="M170 120Q250 110 345 135"><animate attributeName="stroke-dashoffset" to="-22" dur="1s" repeatCount="indefinite"/></path><path d="M172 150H345"><animate attributeName="stroke-dashoffset" to="-22" dur="1s" repeatCount="indefinite"/></path><path d="M170 180Q250 190 345 165"><animate attributeName="stroke-dashoffset" to="-22" dur="1s" repeatCount="indefinite"/></path></g>
+<text x="255" y="98" text-anchor="middle" fill="#ffc080" font-size="14">інфрачервоні хвилі</text>
+<!-- lens -->
+<g filter="url(#s)"><path d="M350 90Q385 150 350 210Q315 150 350 90z" fill="url(#len)" stroke="#aab6c0"/><path d="M350 90Q385 150 350 210" fill="none" stroke="#fff" stroke-opacity=".5"/></g>
+<text x="350" y="240" text-anchor="middle" fill="#e6d5df" font-size="15" font-weight="600">Германієва лінза</text>
+<text x="350" y="260" text-anchor="middle" fill="#bfa9b6" font-size="12">пропускає IR, блокує видиме світло</text>
+<g stroke="#ff9a3c" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round"><path d="M365 135L520 150"><animate attributeName="stroke-dashoffset" to="-22" dur="1s" repeatCount="indefinite"/></path><path d="M365 165L520 150"><animate attributeName="stroke-dashoffset" to="-22" dur="1s" repeatCount="indefinite"/></path></g>
+<!-- sensor -->
+<g filter="url(#s)"><rect x="520" y="105" width="90" height="90" rx="5" fill="#222d36" stroke="#8a97a3"/>
+<g id="px" fill="#ff7a35"></g></g>
+<text x="565" y="240" text-anchor="middle" fill="#e6d5df" font-size="15" font-weight="600">Матриця мікроболометрів</text>
+<text x="565" y="260" text-anchor="middle" fill="#bfa9b6" font-size="12">кожна клітинка нагрівається по-різному</text>
+<!-- arrows -->
+<path d="M615 150H665" stroke="#cfd8df" stroke-width="3" marker-end="url(#ar)"/>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#cfd8df"/></marker></defs>
+<path d="M755 150H805" stroke="#cfd8df" stroke-width="3" marker-end="url(#ar)"/>
+<!-- processor -->
+<g filter="url(#s)"><rect x="670" y="118" width="80" height="64" rx="4" fill="url(#chip)" stroke="#6fb58a"/>
+<g stroke="#c8b46a" stroke-width="3"><path d="M684 110v8M702 110v8M720 110v8M738 110v8M684 182v8M702 182v8M720 182v8M738 182v8"/></g>
+<text x="710" y="155" text-anchor="middle" fill="#9ee0b6" font-size="12" font-family="Consolas,monospace">CPU</text></g>
+<text x="710" y="240" text-anchor="middle" fill="#e6d5df" font-size="15" font-weight="600">Процесор</text>
+<text x="710" y="260" text-anchor="middle" fill="#bfa9b6" font-size="12">сигнал → температура → колір</text>
+<!-- screen -->
+<g filter="url(#s)"><rect x="812" y="92" width="170" height="116" rx="8" fill="#0d0d12" stroke="#8a97a3" stroke-width="3"/><rect x="822" y="102" width="150" height="96" rx="3" fill="url(#scr)"/>
+<circle cx="880" cy="130" r="7" fill="none" stroke="#fff" stroke-width="1.5"/><text x="892" y="134" fill="#fff" font-size="12" font-family="Consolas,monospace">36.6</text></g>
+<text x="897" y="240" text-anchor="middle" fill="#e6d5df" font-size="15" font-weight="600">Екран</text>
+<text x="897" y="260" text-anchor="middle" fill="#bfa9b6" font-size="12">кольорова «картинка тепла»</text>
+</svg>
+</div>
+<p class="sub" style="margin-top:14px">Макет із підручних матеріалів: картонна коробка — корпус; картонна трубка — «об’єктив»; аркуш паперу з розграфленою сіткою 8×8 — «матриця»; прозорий пластиковий файл — «екран». Стрілки й підписи повторюють цю схему.</p>
+</div></section>
+
+<section><div class="w">
+<h2>3. Комп’ютерна симуляція</h2>
+<p class="sub">Змінюйте температури предметів, вимикайте світло й ставте скло. Ліворуч — звичайна камера, праворуч — тепловізор. Наведіть курсор чи палець на зображення тепловізора, щоб виміряти температуру точки.</p>
+<div class="dark">
+<div class="sim">
+<figure><canvas id="vis" width="240" height="160" aria-label="Зображення звичайної камери"></canvas><figcaption>Звичайна камера (видиме світло)</figcaption></figure>
+<figure><canvas id="th" width="60" height="40" aria-label="Зображення тепловізора"></canvas><div class="bar" id="cb"></div><div class="bl"><span id="tmin"></span><span id="tmax"></span></div><figcaption>Тепловізор (інфрачервоне випромінювання)</figcaption></figure>
+</div>
+<div class="rd" id="rd">Виберіть точку на зображенні тепловізора</div>
+<div class="ctl">
+<label>Чашка з водою: <b id="vc"></b> °C<input type="range" id="cup" min="20" max="95" value="80"></label>
+<label>Рука: <b id="vh"></b> °C<input type="range" id="hand" min="28" max="37" step=".5" value="34"></label>
+<label>Лід: <b id="vi"></b> °C<input type="range" id="ice" min="-5" max="10" value="0"></label>
+<label>Палітра: <select id="pal"><option value="iron">Залізо</option><option value="rain">Веселка</option><option value="gray">Сірі тони</option></select></label>
+<label><input type="checkbox" id="dark"> Світло вимкнено</label>
+<label><input type="checkbox" id="glass"> Скло перед камерами</label>
+</div>
+</div>
+<div class="cols" style="margin-top:16px">
+<div class="card"><h3>Що спостерігаємо</h3><ul><li>У темряві звичайна камера нічого не бачить, а тепловізор показує те саме, що й при світлі.</li><li>Гарячі предмети світліші (жовті, білі), холодні — темніші.</li><li>Крізь скло тепловізор «бачить» лише саме скло.</li></ul></div>
+<div class="card"><h3>Про шкалу</h3><p>Тепловізор підбирає шкалу під найхолодніше й найгарячіше в кадрі. Тому змінюється колір одного й того самого предмета, коли поряд з’являється інший, гарячіший. Мінімальний діапазон шкали в симуляції — 15 °C.</p></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>4. Простий дослід: чорна банка і банка у фользі</h2>
+<p class="sub">Перевіряємо, як від поверхні залежить випромінювання тепла.</p>
+<div class="cols">
+<div class="card"><h3>Потрібно</h3><ul><li>2 однакові скляні або металеві банки;</li><li>чорний матовий папір і харчова фольга;</li><li>гаряча вода (близько 70 °C);</li><li>термометр, годинник;</li><li>інфрачервоний термометр або тепловізор для смартфона.</li></ul></div>
+<div class="card"><h3>Хід досліду</h3><ol><li>Обклейте одну банку чорним папером, іншу — фольгою.</li><li>Налийте у кожну однакову кількість води з однаковою температурою.</li><li>Кожні 2 хвилини вимірюйте температуру води в обох банках.</li><li>Запишіть результати в таблицю.</li><li>Наведіть тепловізор на обидві банки й порівняйте «видимі» температури.</li></ol></div>
+</div>
+<p style="margin:16px 0 8px"><b>Таблиця вимірювань</b> (дані заповнюйте під час досліду):</p>
+<table id="tb"><tr><th>Час, хв</th><th>Чорна банка, °C</th><th>Банка у фользі, °C</th></tr></table>
+<div class="cols" style="margin-top:16px">
+<div class="card"><h3>Що очікується</h3><p>Матова чорна поверхня краще випромінює тепло, тож вода в чорній банці охолоджується трохи швидше. Блискуча фольга випромінює гірше, і вода в ній залишається теплою довше.</p></div>
+<div class="card"><h3>Дивовижа для тепловізора</h3><p>Тепловізор покаже фольгу «холоднішою», хоча вода всередині має ту саму температуру. Причина: блискуча поверхня слабо випромінює і відбиває тепло навколишніх предметів. Це називається <b>коефіцієнтом випромінювання</b>, і тепловізори мають враховувати його при вимірюваннях.</p></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>5. Фото та відео демонстрації</h2>
+<p class="sub">Додайте свої фото чи відео макета й досліду. Вони відображаються лише на вашому пристрої (після закриття сторінки зникнуть), тому збережіть їх для презентації окремо.</p>
+<div class="up">
+<div class="slot"><b>Фото 1. Мій макет</b><input type="file" accept="image/*,video/*"><div class="pv"></div></div>
+<div class="slot"><b>Фото 2. Вимірювання</b><input type="file" accept="image/*,video/*"><div class="pv"></div></div>
+<div class="slot"><b>Фото 3. Результат або відео</b><input type="file" accept="image/*,video/*"><div class="pv"></div></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>6. Висновки</h2>
+<div class="cols">
+<div class="card concl"><ul>
+<li>Усі тіла випромінюють інфрачервоні хвилі, і чим вони тепліші, тим більше випромінюють.</li>
+<li>Тепловізор не потребує світла: він «бачить» саме випромінювання тіл.</li>
+<li>Основні частини: германієва лінза, матриця мікроболометрів, процесор, екран із колірною палітрою.</li>
+<li>На показання впливає поверхня предмета: блискучі поверхні здаються холоднішими.</li>
+<li>Скло блокує тепловізор, тому крізь вікно він не працює.</li></ul></div>
+<div class="card"><h3>Де використовують тепловізори</h3><ul><li><b>Рятувальники й пожежники:</b> пошук людей у диму й темряві.</li><li><b>Будівництво:</b> пошук втрат тепла через стіни й вікна.</li><li><b>Медицина:</b> вимірювання температури, діагностика запалень.</li><li><b>Енергетика й промисловість:</b> перегріті з’єднання й обладнання.</li><li><b>Природа:</b> спостереження за тваринами вночі.</li></ul></div>
+</div>
+</div></section>
+<footer>Мініпроєкт · Тепловізори: як побачити невидиме?</footer>
+
+<script>
+// схема: піксели матриці
+(function(){var g=document.getElementById('px'),s='';for(var i=0;i<6;i++)for(var j=0;j<6;j++){var d=Math.hypot(i-2.5,j-2.5),c=d<1.5?'#ffd25c':d<2.6?'#ff7a35':'#7a2a45';s+='<rect x="'+(527+i*14)+'" y="'+(112+j*14)+'" width="12" height="12" rx="1" fill="'+c+'"/>'}g.innerHTML=s})();
+// таблиця
+(function(){var t=document.getElementById('tb');for(var m=0;m<=20;m+=2){var r=t.insertRow();r.innerHTML='<td>'+m+'</td><td><input type="number" aria-label="Чорна банка, '+m+' хв"></td><td><input type="number" aria-label="Фольга, '+m+' хв"></td>'}})();
+// завантаження фото
+[].forEach.call(document.querySelectorAll('.slot input'),function(inp){inp.onchange=function(){var f=inp.files[0],pv=inp.parentNode.querySelector('.pv');if(!f)return;var u=URL.createObjectURL(f),e=document.createElement(f.type.indexOf('video')==0?'video':'img');e.src=u;if(e.tagName=='VIDEO')e.controls=true;else e.alt='Фото учня';pv.innerHTML='';pv.appendChild(e)}});
+// симуляція
+var W=60,H=40,BG=22,$=function(i){return document.getElementById(i)};
+var vis=$('vis').getContext('2d'),thc=$('th'),th=thc.getContext('2d'),T=new Float32Array(W*H),rng=[0,1],noise=[];
+for(var i=0;i<W*H;i++)noise.push((Math.random()-.5)*.35);
+var ST={iron:[[0,0,0],[45,0,95],[165,20,90],[232,85,20],[255,190,30],[255,255,225]],gray:[[0,0,0],[255,255,255]],rain:[[20,20,160],[0,150,255],[0,200,90],[250,230,0],[240,40,20]]};
+function col(n,t){var s=ST[n],p=Math.max(0,Math.min(1,t))*(s.length-1),i=Math.min(Math.floor(p),s.length-2),f=p-i,a=s[i],b=s[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}
+function sdC(x,y,cx,cy,r){return Math.hypot(x-cx,y-cy)-r}
+function sdR(x,y,cx,cy,hw,hh){var dx=Math.abs(x-cx)-hw,dy=Math.abs(y-cy)-hh;return Math.hypot(Math.max(dx,0),Math.max(dy,0))+Math.min(Math.max(dx,dy),0)}
+function render(){
+ var tc=+$('cup').value,tha=+$('hand').value,ti=+$('ice').value,k=$('glass').checked?.04:1,p=$('pal').value;
+ $('vc').textContent=tc;$('vh').textContent=tha;$('vi').textContent=ti;
+ var mn=1e9,mx=-1e9;
+ for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+  var o=[[sdR(x,y,13,24,5,7),tc],[sdC(x,y,32,19,8),tha],[sdR(x,y,49,28,4,4),ti]],v=BG,best=0;
+  o.forEach(function(q){var c=q[0]<=0?q[1]:BG+(q[1]-BG)*.3*Math.exp(-q[0]/2.5);if(Math.abs(c-BG)>best){best=Math.abs(c-BG);v=c}});
+  v=BG+(y/H-.5)*.6+(v-BG)*k+noise[y*W+x];T[y*W+x]=v;if(v<mn)mn=v;if(v>mx)mx=v}
+ var span=Math.max(mx-mn,15),mid=(mx+mn)/2;rng=[mid-span/2,mid+span/2];
+ var im=th.createImageData(W,H);
+ for(var i=0;i<W*H;i++){var c=col(p,(T[i]-rng[0])/(rng[1]-rng[0]));im.data[i*4]=c[0];im.data[i*4+1]=c[1];im.data[i*4+2]=c[2];im.data[i*4+3]=255}
+ th.putImageData(im,0,0);
+ var cs=[];for(var q=0;q<=10;q++){var c2=col(p,q/10);cs.push('rgb('+c2.map(Math.round)+')')}
+ $('cb').style.background='linear-gradient(90deg,'+cs.join(',')+')';
+ $('tmin').textContent=rng[0].toFixed(0)+' °C';$('tmax').textContent=rng[1].toFixed(0)+' °C';
+ // видима камера
+ var g=vis.createLinearGradient(0,0,0,160);g.addColorStop(0,'#d8d1c3');g.addColorStop(1,'#b3aa98');vis.fillStyle=g;vis.fillRect(0,0,240,160);
+ vis.fillStyle='#9a917f';vis.fillRect(0,128,240,32);
+ vis.fillStyle='#f4f1ea';vis.fillRect(32,72,40,52);vis.strokeStyle='#f4f1ea';vis.lineWidth=5;vis.beginPath();vis.arc(76,98,11,-1.2,1.2);vis.stroke();
+ vis.fillStyle='#6fa6c8';vis.fillRect(36,78,32,8);
+ var h=vis.createRadialGradient(122,66,4,128,76,34);h.addColorStop(0,'#f0c4a0');h.addColorStop(1,'#c98b62');vis.fillStyle=h;vis.beginPath();vis.arc(128,76,32,0,7);vis.fill();
+ vis.fillStyle='#222';vis.beginPath();vis.arc(116,70,3,0,7);vis.arc(140,70,3,0,7);vis.fill();vis.fillRect(118,90,20,3);
+ var ig=vis.createLinearGradient(180,0,212,0);ig.addColorStop(0,'#d9f0fa');ig.addColorStop(1,'#9bcfe6');vis.fillStyle=ig;vis.fillRect(180,96,32,32);vis.fillStyle='rgba(255,255,255,.6)';vis.fillRect(184,100,8,20);
+ if($('glass').checked){vis.fillStyle='rgba(170,215,235,.22)';vis.fillRect(0,0,240,160);vis.fillStyle='rgba(255,255,255,.25)';vis.beginPath();vis.moveTo(20,0);vis.lineTo(70,0);vis.lineTo(10,160);vis.lineTo(0,160);vis.fill()}
+ if($('dark').checked){vis.fillStyle='rgba(4,6,12,.96)';vis.fillRect(0,0,240,160)}
+}
+['cup','hand','ice','pal','dark','glass'].forEach(function(id){$(id).addEventListener('input',render)});
+function pick(e){var r=thc.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);if(x<0||y<0||x>=W||y>=H)return;$('rd').textContent='Точка ('+x+'; '+y+'): '+T[y*W+x].toFixed(1)+' °C'}
+thc.addEventListener('pointermove',pick);thc.addEventListener('pointerdown',pick);
+render();
+</script>
+</body>
+</html>
